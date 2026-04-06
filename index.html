@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Casa Mariachi mockup landing page for a Mexican restaurant in New Castle, DE. Explore the menu, hours, reviews, and contact details.">
+  <meta name="keywords" content="Casa Mariachi, Mexican restaurant, New Castle DE, restaurant mockup, landing page">
+  <meta name="author" content="Owner">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Casa Mariachi | Authentic Mexican Dining">
+  <meta property="og:description" content="Mockup landing page for Casa Mariachi with menu, hours, reviews, and contact details.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#7a1f1f">
+  <title>Casa Mariachi | Mockup Landing Page</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --panel: #161618;
+      --panel-2: #1d1d20;
+      --text: #f5f2eb;
+      --muted: #b7b1a7;
+      --accent: #d14b3a;
+      --accent-2: #f2b134;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 20px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(209,75,58,.18), transparent 32%),
+        linear-gradient(180deg, #0b0b0c 0%, #121215 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 12px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 12px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10,10,12,.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #8f2a20);
+      box-shadow: 0 10px 26px rgba(209,75,58,.35);
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(242,177,52,.12);
+      border: 1px solid rgba(242,177,52,.22);
+      border-radius: 999px;
+      color: #f6d27b;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(40px, 7vw, 68px);
+      line-height: 1;
+      letter-spacing: -1.5px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #9d2e23);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(209,75,58,.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.04);
+      border-color: var(--border);
+      color: #fff;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      overflow: hidden;
+    }
+
+    .hero-image {
+      min-height: 420px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.7)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80') center/cover;
+      position: relative;
+    }
+
+    .hero-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15,15,16,.78);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -.4px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-card, .menu-card, .review-card, .contact-card {
+      padding: 18px;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(209,75,58,.14);
+      color: #ffb5aa;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .info-card strong, .menu-card strong, .review-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .menu-list, .hours-list, .review-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .menu-item, .review-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .price {
+      color: #f6d27b;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hours-row:last-child { border-bottom: 0; }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stars {
+      color: #f6d27b;
+      letter-spacing: 1px;
+    }
+
+    .footer {
+      padding: 34px 0 44px;
+      border-top: 1px solid var(--border);
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-3, .split {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: start;
+        padding: 14px 0;
+      }
+      .nav-links { gap: 12px; }
+      h1 { font-size: 40px; }
+      .lead { font-size: 16px; }
+      .menu-item { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Casa Mariachi">
+        <div class="brand-mark">★</div>
+        <div>
+          <div><strong>Casa Mariachi</strong></div>
+          <small class="muted">Mexican Restaurant</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">• Family-owned • Fresh flavors • Casual dining</div>
+          <h1><strong>Casa Mariachi</strong></h1>
+          <p class="lead">
+            A simple mockup landing page for a bold Mexican restaurant brand.
+            Designed for a clean preview with SEO basics, strong visual hierarchy, and easy owner edits.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">✦ <strong>Call Now</strong></a>
+            <a class="btn btn-secondary" href="#menu">☰ <strong>View Menu</strong></a>
+          </div>
+          <div class="meta-row">
+            <span>● <strong>4.1</strong> rating</span>
+            <span>● <strong>409</strong> reviews</span>
+            <span>● <strong>$</strong> price level</span>
+          </div>
+        </div>
+
+        <div class="card hero-card" aria-label="Restaurant preview image">
+          <div class="hero-image">
+            <div class="hero-badge">■ Dine-in · Takeout · Delivery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About the place</h2>
+            <p>Short brand copy that works well for a mockup and keeps the layout direct.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card info-card">
+            <div class="icon">◆</div>
+            <strong>Authentic style</strong>
+            <div class="muted">Warm colors, bold food messaging, and a clear local restaurant feel.</div>
+          </article>
+          <article class="card info-card">
+            <div class="icon">◼</div>
+            <strong>Simple layout</strong>
+            <div class="muted">Focused sections for hero, menu, hours, reviews, and contact.</div>
+          </article>
+          <article class="card info-card">
+            <div class="icon">◉</div>
+            <strong>Owner friendly</strong>
+            <div class="muted">Easy to swap text, photos, phone number, and links later.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured menu</h2>
+            <p>Use this as placeholder content for a preview. Keep the real menu flexible.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card menu-card">
+            <strong>Popular dishes</strong>
+            <div class="menu-list">
+              <div class="menu-item">
+                <div>
+                  <strong>Tacos de Arrachera Platter</strong>
+                  <div class="muted">Grilled steak, tortillas, onion, cilantro.</div>
+                </div>
+                <div class="price">$</div>
+              </div>
+              <div class="menu-item">
+                <div>
+                  <strong>Cochinita Pibil</strong>
+                  <div class="muted">Slow-cooked pork with rich seasoning.</div>
+                </div>
+                <div class="price">$</div>
+              </div>
+              <div class="menu-item">
+                <div>
+                  <strong>Michelada</strong>
+                  <div class="muted">Classic savory drink with a bold finish.</div>
+                </div>
+                <div class="price">$</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card menu-card">
+            <strong>Dining features</strong>
+            <div class="menu-list">
+              <div class="menu-item">
+                <div>
+                  <strong>Dine-in</strong>
+                  <div class="muted">Casual indoor seating and a relaxed atmosphere.</div>
+                </div>
+                <div class="price">●</div>
+              </div>
+              <div class="menu-item">
+                <div>
+                  <strong>Takeout</strong>
+                  <div class="muted">Quick pickup-friendly ordering for customers.</div>
+                </div>
+                <div class="price">●</div>
+              </div>
+              <div class="menu-item">
+                <div>
+                  <strong>Delivery</strong>
+                  <div class="muted">Works well for third-party delivery integration.</div>
+                </div>
+                <div class="price">●</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Hours</h2>
+            <p>Keep hours prominent so the preview feels usable and ready for a real website.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card contact-card">
+            <strong>Open now</strong>
+            <div class="muted">Closes at 12 AM</div>
+          </div>
+          <div class="card contact-card">
+            <strong>Suggested schedule</strong>
+            <div class="hours-list">
+              <div class="hours-row"><span>Mon - Thu</span><span>11 AM - 10 PM</span></div>
+              <div class="hours-row"><span>Fri - Sat</span><span>11 AM - 12 AM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>11 AM - 10 PM</span></div>
+            </div>
+          </div>
+          <div class="card contact-card">
+            <strong>Note</strong>
+            <div class="muted">Update holiday or seasonal hours as needed.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Review highlights</h2>
+            <p>Light testimonial section that gives the mockup a finished look.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card review-card">
+            <div class="review-top">
+              <strong>Food quality</strong>
+              <div class="stars">★★★★★</div>
+            </div>
+            <div class="muted">Fresh, tasty, and consistent with a strong local favorite feel.</div>
+          </article>
+          <article class="card review-card">
+            <div class="review-top">
+              <strong>Atmosphere</strong>
+              <div class="stars">★★★★★</div>
+            </div>
+            <div class="muted">Warm vibe, casual comfort, and room for a lively dining experience.</div>
+          </article>
+          <article class="card review-card">
+            <div class="review-top">
+              <strong>Service</strong>
+              <div class="stars">★★★★☆</div>
+            </div>
+            <div class="muted">Friendly service messaging that supports a restaurant preview.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>Basic contact details with simple SEO and a clear local business layout.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="card contact-card">
+            <strong>Casa Mariachi</strong>
+            <div class="muted">519 E Basin Rd, New Castle, DE 19720</div>
+            <div style="height:12px"></div>
+            <div class="muted">Phone: (302) 276-0401</div>
+            <div style="height:18px"></div>
+            <a class="btn btn-primary" href="tel:+13022760401">☎ <strong>Call Restaurant</strong></a>
+          </div>
+
+          <div class="card contact-card">
+            <strong>Quick actions</strong>
+            <div class="menu-list">
+              <div class="menu-item">
+                <div><strong>Order online</strong><div class="muted">Add your delivery link here.</div></div>
+                <div class="price">↗</div>
+              </div>
+              <div class="menu-item">
+                <div><strong>Directions</strong><div class="muted">Add Google Maps link here.</div></div>
+                <div class="price">⌖</div>
+              </div>
+              <div class="menu-item">
+                <div><strong>Save location</strong><div class="muted">Useful for repeat visitors.</div></div>
+                <div class="price">★</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>© 2026 Casa Mariachi mockup preview.</div>
+      <div>Built for a clean GitHub landing page demo.</div>
+      <div><strong>Owner edit ready</strong></div>
+    </div>
+  </footer>
+</body>
+</html>
